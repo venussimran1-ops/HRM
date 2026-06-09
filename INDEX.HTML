@@ -1,0 +1,790 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BBA HRM Module - Day 1 Presentation</title>
+    <style>
+        :root {
+            --primary: #1e293b;
+            --primary-light: #334155;
+            --accent: #2563eb;
+            --accent-hover: #1d4ed8;
+            --bg-deck: #f8fafc;
+            --bg-slide: #ffffff;
+            --text-dark: #0f172a;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Inter', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-deck);
+            color: var(--text-dark);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        /* Top Header Navigation */
+        header {
+            background-color: var(--primary);
+            color: #ffffff;
+            padding: 12px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        header h1 {
+            font-size: 14pt;
+            font-weight: 600;
+            letter-spacing: -0.025em;
+        }
+
+        header .badge {
+            background-color: var(--accent);
+            padding: 4px 12px;
+            border-radius: 9999px;
+            font-size: 9pt;
+            font-weight: 500;
+        }
+
+        /* Main App Workspace */
+        .workspace {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Sidebar Navigation */
+        .sidebar {
+            width: 280px;
+            background-color: #ffffff;
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+
+        .sidebar-title {
+            padding: 16px;
+            font-size: 10pt;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--text-muted);
+            font-weight: 700;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .slide-list {
+            list-style: none;
+        }
+
+        .slide-item {
+            padding: 12px 16px;
+            cursor: pointer;
+            border-bottom: 1px solid var(--border);
+            font-size: 10pt;
+            color: var(--primary-light);
+            display: flex;
+            align-items: flex-start;
+            gap: 8px;
+            transition: all 0.2s ease;
+        }
+
+        .slide-item:hover {
+            background-color: #f1f5f9;
+        }
+
+        .slide-item.active {
+            background-color: #eff6ff;
+            color: var(--accent);
+            font-weight: 600;
+            border-left: 4px solid var(--accent);
+        }
+
+        .slide-item .num {
+            font-weight: 700;
+            color: var(--text-muted);
+            min-width: 20px;
+        }
+
+        .slide-item.active .num {
+            color: var(--accent);
+        }
+
+        /* Slide Viewer Container */
+        .viewer {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        /* The Slide Frame (16:9 Presentation Aspect Ratio) */
+        .slide-frame {
+            width: 100%;
+            max-width: 1000px;
+            aspect-ratio: 16 / 9;
+            background-color: var(--bg-slide);
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            display: none;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .slide-frame.active {
+            display: flex;
+        }
+
+        /* Standard Slide Interiors */
+        .slide-header {
+            padding: 32px 48px 16px 48px;
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+        }
+
+        .slide-header h2 {
+            font-size: 22pt;
+            color: var(--primary);
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            position: relative;
+        }
+
+        .slide-header h2::after {
+            content: '';
+            display: block;
+            width: 40px;
+            height: 4px;
+            background-color: var(--accent);
+            margin-top: 8px;
+            border-radius: 2px;
+        }
+
+        .slide-content {
+            padding: 16px 48px 48px 48px;
+            flex: 1;
+            font-size: 12pt;
+            line-height: 1.6;
+            color: var(--primary-light);
+            overflow-y: auto;
+        }
+
+        /* Layout & Typography Variants inside Slides */
+        .title-slide {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: #ffffff;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 48px;
+        }
+
+        .title-slide h1 {
+            font-size: 32pt;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+            margin-bottom: 16px;
+            line-height: 1.2;
+            color: #ffffff;
+        }
+
+        .title-slide h3 {
+            font-size: 16pt;
+            color: #94a3b8;
+            font-weight: 400;
+            margin-bottom: 40px;
+        }
+
+        .title-slide .meta-box {
+            border-top: 1px solid #334155;
+            padding-top: 24px;
+            display: inline-block;
+        }
+
+        .title-slide p {
+            font-size: 11pt;
+            color: #cbd5e1;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+        }
+
+        /* Bullet lists styling */
+        ul.styled-list {
+            list-style: none;
+        }
+
+        ul.styled-list li {
+            position: relative;
+            padding-left: 28px;
+            margin-bottom: 16px;
+        }
+
+        ul.styled-list li::before {
+            content: "→";
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+            font-weight: bold;
+        }
+
+        /* Concept Callouts */
+        .callout {
+            background-color: #f8fafc;
+            border-left: 4px solid var(--accent);
+            padding: 20px;
+            border-radius: 0 8px 8px 0;
+            margin-bottom: 20px;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 6px;
+            font-size: 12pt;
+        }
+
+        /* Comparison Table Grid */
+        .comp-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+            font-size: 10.5pt;
+        }
+
+        .comp-table th, .comp-table td {
+            padding: 10px 14px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .comp-table th {
+            background-color: #f1f5f9;
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .comp-table tr:hover {
+            background-color: #f8fafc;
+        }
+
+        /* Grid Layouts for split view slides */
+        .slide-grid-2 {
+            display: table;
+            width: 100%;
+            table-layout: fixed;
+        }
+
+        .grid-col {
+            display: table-cell;
+            width: 50%;
+            vertical-align: top;
+            padding-right: 20px;
+        }
+
+        .grid-col:last-child {
+            padding-right: 0;
+            padding-left: 20px;
+            border-left: 1px solid var(--border);
+        }
+
+        /* Footer controls */
+        .controls {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border);
+            padding: 16px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 12px;
+        }
+
+        button {
+            background-color: #ffffff;
+            color: var(--primary);
+            border: 1px solid var(--border);
+            padding: 8px 16px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            font-size: 10pt;
+            transition: all 0.2s ease;
+        }
+
+        button:hover:not(:disabled) {
+            background-color: #f1f5f9;
+            border-color: var(--text-muted);
+        }
+
+        button:disabled {
+            color: var(--border);
+            cursor: not-allowed;
+        }
+
+        button.btn-primary {
+            background-color: var(--accent);
+            color: #ffffff;
+            border: none;
+        }
+
+        button.btn-primary:hover {
+            background-color: var(--accent-hover);
+        }
+
+        .slide-counter {
+            font-size: 10pt;
+            color: var(--text-muted);
+            font-weight: 500;
+        }
+
+        .keyboard-hint {
+            font-size: 9pt;
+            color: var(--text-muted);
+            background: #f1f5f9;
+            padding: 4px 8px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Human Resource Management (HRM) — Undergraduate BBA Lecture Series</h1>
+        <div class="badge">Day 1 Modules</div>
+    </header>
+
+    <div class="workspace">
+        <!-- Slide Navigation Menu -->
+        <nav class="sidebar">
+            <div class="sidebar-title">Slide Navigation</div>
+            <ul class="slide-list" id="slideList">
+                <!-- Programmatically generated list items -->
+            </ul>
+        </nav>
+
+        <!-- Slide Canvas Workspace -->
+        <main class="viewer" id="slideViewer">
+            
+            <!-- Slide 1: Title Slide -->
+            <div class="slide-frame title-slide active">
+                <h1>Introduction to Human Resource Management</h1>
+                <h3>Foundations, Philosophy, Scope & Core Objectives</h3>
+                <div class="meta-box">
+                    <p>BBA Core Module • Day 1 Presentation Deck</p>
+                </div>
+            </div>
+
+            <!-- Slide 2: Learning Objectives -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Day 1 Learning Objectives</h2>
+                </div>
+                <div class="slide-content">
+                    <p style="margin-bottom: 24px; font-size: 13pt;">By the conclusion of today's lecture, undergraduate BBA students will be equipped to:</p>
+                    <ul class="styled-list" style="font-size: 12pt;">
+                        <li><strong>Articulate</strong> the foundational definition and guiding philosophy of HRM.</li>
+                        <li><strong>Deconstruct</strong> the inherent multi-dimensional nature and properties of human resource systems.</li>
+                        <li><strong>Differentiate</strong> between the standard Managerial and Operational responsibilities of an HR department.</li>
+                        <li><strong>Analyze</strong> the structural paradigm shift from traditional Personnel Management to contemporary Strategic HRM.</li>
+                        <li><strong>Evaluate</strong> the four major tiers of institutional HR objectives (Organizational, Functional, Personal, Societal).</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 3: Defining HRM -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>What is Human Resource Management?</h2>
+                </div>
+                <div class="slide-content">
+                    <div class="callout">
+                        <div class="callout-title">Classic Academic Definition (Edwin Flippo)</div>
+                        <p style="font-style: italic;">"Human Resource Management is the planning, organizing, directing, and controlling of the procurement, development, compensation, integration, maintenance, and separation of human resources to the end that individual, organizational, and social objectives are accomplished."</p>
+                    </div>
+                    <p style="margin-top: 16px;">In simple terms, HRM is a **systematic process** focused on managing people within an organization effectively. It ensures that the right person is placed in the right job at the right time, fostering professional alignment and optimizing collective institutional capabilities.</p>
+                </div>
+            </div>
+
+            <!-- Slide 4: The Core Philosophy of HRM -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>The Guiding Philosophy of HRM</h2>
+                </div>
+                <div class="slide-content">
+                    <p style="margin-bottom: 20px;">Modern corporate philosophy views workforce management through a strategic lens, anchored on three baseline assumptions:</p>
+                    <div class="slide-grid-2">
+                        <div class="grid-col">
+                            <h3 style="color: var(--accent); margin-bottom: 10px;">1. Human Capital as an Asset</h3>
+                            <p>Employees are not mere variables of expense or transactional machines. They are the supreme, appreciating strategic assets of an enterprise capable of generating unmatched competitive differentiation.</p>
+                        </div>
+                        <div class="grid-col">
+                            <h3 style="color: var(--accent); margin-bottom: 10px;">2. Goal Congruence</h3>
+                            <p>The primary mandate of HR architecture is to seamlessly align individual employee aspirations with macroscopic corporate strategic goals, avoiding friction or cross-purposes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 5: Nature of HRM - Part 1 -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>The Nature of HRM (Part I)</h2>
+                </div>
+                <div class="slide-content">
+                    <p style="margin-bottom: 20px;">Understanding the functional characteristics of HRM allows us to see how it operates within the corporate ecosystem:</p>
+                    <ul class="styled-list">
+                        <li><strong>Pervasive Element:</strong> HRM is inherently ubiquitous. It is not limited to a single department; every line manager across operations, finance, and marketing serves as an HR manager in daily practice.</li>
+                        <li><strong>Continuous Process:</strong> HRM is not an isolated event or a seasonal corporate routine. It is an ongoing cycle running dynamically from initial workforce forecasting to final employee offboarding.</li>
+                        <li><strong>People-Centric Architecture:</strong> The primary substance of HRM is the living entity of human capital—dealing with unique psychologies, collective behavior patterns, interpersonal emotions, and evolving cultural dynamics.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 6: Nature of HRM - Part 2 -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>The Nature of HRM (Part II)</h2>
+                </div>
+                <div class="slide-content">
+                    <ul class="styled-list">
+                        <li><strong>Development and Growth Oriented:</strong> HRM actively works toward unlocking latent human potential. Through focused interventions like skill development, performance appraisal matrices, and job rotation, it elevates workforce capability.</li>
+                        <li><strong>Science mixed with Art:</strong> It is a multi-disciplinary science grounded in rigorous principles of psychology, economics, sociology, and industrial engineering. Concurrently, implementing it with empathy and contextual judgment is a fine corporate art form.</li>
+                        <li><strong>Future-Focused Philosophy:</strong> Rather than merely recording past milestones, modern HRM looks over the horizon, structuring talent benches to effectively navigate future macroeconomic disruptions and transformations.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 7: Scope of HRM: The Tripartite Model -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>The Scope of HRM: Tripartite Model</h2>
+                </div>
+                <div class="slide-content">
+                    <p style="margin-bottom: 15px;">The macroscopic scope of human resource systems is traditionally organized across three core domains:</p>
+                    <div style="display: table; width: 100%; table-layout: fixed; margin-top: 15px;">
+                        <div style="display: table-cell; padding: 12px; background: #f8fafc; border-radius: 6px; border: 1px solid var(--border);">
+                            <h4 style="color: var(--accent); margin-bottom: 6px;">1. Personnel Aspect</h4>
+                            <p style="font-size: 10pt;">Direct manpower planning, recruitment mechanics, structural selection matrices, systematic induction, training, and corporate compensation layouts.</p>
+                        </div>
+                        <div style="display: table-cell; padding: 12px; background: #f1f5f9; border-radius: 6px; border: 1px solid var(--border); margin: 0 10px;">
+                            <h4 style="color: var(--accent); margin-bottom: 6px;">2. Welfare Aspect</h4>
+                            <p style="font-size: 10pt;">Focuses on standard working environments, health/safety standards, statutory medical provisions, internal canteens, and recreational services.</p>
+                        </div>
+                        <div style="display: table-cell; padding: 12px; background: #e2e8f0; border-radius: 6px; border: 1px solid var(--border);">
+                            <h4 style="color: var(--accent); margin-bottom: 6px;">3. Industrial Relations</h4>
+                            <p style="font-size: 10pt;">Structuring trade union interactions, legal dispute settlements, formal collective bargaining processes, and maintaining workplace harmony.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 8: Functional Spectrum: Managerial vs. Operational -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>The Functional Spectrum of HR</h2>
+                </div>
+                <div class="slide-content">
+                    <div class="slide-grid-2">
+                        <div class="grid-col">
+                            <h3 style="font-size: 12pt; color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px;">Managerial Functions</h3>
+                            <ul style="list-style: square; padding-left: 20px; font-size: 11pt;">
+                                <li><strong>Planning:</strong> Forecasting talent demand and supply.</li>
+                                <li><strong>Organizing:</strong> Structuring tasks and reporting lines.</li>
+                                <li><strong>Directing:</strong> Motivating and guiding teams.</li>
+                                <li><strong>Controlling:</strong> Reviewing performance data against standard benchmarks.</li>
+                            </ul>
+                        </div>
+                        <div class="grid-col">
+                            <h3 style="font-size: 12pt; color: var(--primary); margin-bottom: 10px; border-bottom: 2px solid var(--border); padding-bottom: 4px;">Operational Functions</h3>
+                            <ul style="list-style: square; padding-left: 20px; font-size: 11pt;">
+                                <li><strong>Procurement:</strong> Sourcing and onboarding candidates.</li>
+                                <li><strong>Development:</strong> Executive training frameworks.</li>
+                                <li><strong>Compensation:</strong> Base pay and performance incentive structures.</li>
+                                <li><strong>Integration & Maintenance:</strong> Retaining talent and managing workplace safety.</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 9: Core Objectives - Organizational & Functional -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Core Objectives of HRM (Part I)</h2>
+                </div>
+                <div class="slide-content">
+                    <div class="callout" style="background-color: #f0fdf4; border-left-color: #22c55e;">
+                        <div class="callout-title" style="color: #14532d;">1. Organizational Objectives</div>
+                        <p style="font-size: 11pt; color: #166534;">HRM exists primarily to drive systemic organizational efficiency. It assists corporate entities in realizing their overarching commercial and strategic goals by supplying high-performing talent and optimizing workforce productivity benchmarks.</p>
+                    </div>
+                    <div class="callout" style="background-color: #eff6ff; border-left-color: #3b82f6;">
+                        <div class="callout-title" style="color: #1e3a8a;">2. Functional Objectives</div>
+                        <p style="font-size: 11pt; color: #1e40af;">To manage and balance the department’s overall contribution at a scale appropriate to the organization's actual operational needs. An HR department must optimize its resource allocation, avoiding both talent shortages and administrative over-staffing.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 10: Core Objectives - Personal & Societal -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Core Objectives of HRM (Part II)</h2>
+                </div>
+                <div class="slide-content">
+                    <div class="callout" style="background-color: #fffbeb; border-left-color: #f59e0b;">
+                        <div class="callout-title" style="color: #78350f;">3. Personal / Employee Objectives</div>
+                        <p style="font-size: 11pt; color: #92400e;">To support employees in achieving their individual and professional milestones. By offering continuous training, fair compensation structures, and transparent career progression pathways, HR enhances individual motivation and corporate loyalty.</p>
+                    </div>
+                    <div class="callout" style="background-color: #fdf2f8; border-left-color: #ec4899;">
+                        <div class="callout-title" style="color: #701a75;">4. Societal Objectives</div>
+                        <p style="font-size: 11pt; color: #86198f;">To operate with ethical and social responsibility within the community. This involves adhering strictly to regional labor laws, ensuring legal equal-employment opportunities, implementing fair labor standards, and actively countering workplace discrimination.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 11: The Historical Shift -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>The Historical Evolution: Paradigm Shift</h2>
+                </div>
+                <div class="slide-content">
+                    <p style="margin-bottom: 16px;">The transition from traditional corporate Personnel Management to modern Strategic Human Resource Management reflects a fundamental shift in business philosophy:</p>
+                    <div style="background-color: #f8fafc; padding: 20px; border-radius: 8px; border: 1px solid var(--border); text-align: center;">
+                        <span style="font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 8px;">TRADITIONAL PERSONNEL MANAGEMENT</span>
+                        <div style="font-size: 18pt; color: var(--accent); font-weight: 700; margin: 10px 0;">↓ Paradigm Shift ↓</div>
+                        <span style="font-weight: 700; color: var(--primary); display: block;">MODERN STRATEGIC HUMAN RESOURCE MANAGEMENT (SHRM)</span>
+                    </div>
+                    <p style="margin-top: 16px; font-size: 11pt; text-align: center; color: var(--text-muted);">Moving from routine administrative task-execution to active long-term corporate value creation.</p>
+                </div>
+            </div>
+
+            <!-- Slide 12: Comparison Matrix -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Personnel Management vs. HRM</h2>
+                </div>
+                <div class="slide-content">
+                    <table class="comp-table">
+                        <thead>
+                            <tr>
+                                <th>Comparison Dimension</th>
+                                <th>Personnel Management</th>
+                                <th>Human Resource Management</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <strong>Perspective on Employees</strong>
+                                <td>Viewed as an economic tool or processing cost.</td>
+                                <td>Viewed as a valuable, appreciating strategic asset.</td>
+                            </tr>
+                            <tr>
+                                <strong>Nature of Function</strong>
+                                <td>Reactive, transactional, and administrative.</td>
+                                <td>Proactive, developmental, and strategic.</td>
+                            </tr>
+                            <tr>
+                                <strong>Structural Approach</strong>
+                                <td>Isolated, centralized, and strictly routine.</td>
+                                <td>Integrated across all operations.</td>
+                            </tr>
+                            <tr>
+                                <strong>Communication Flow</strong>
+                                <td>Top-down, indirect, and formal.</td>
+                                <td>Open, direct, and multi-directional.</td>
+                            </tr>
+                            <tr>
+                                <strong>Compensation Model</strong>
+                                <td>Fixed job evaluations and standard seniority scales.</td>
+                                <td>Performance-linked merit models and flexible benefits.</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <!-- Slide 13: Strategic Role of HR -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Strategic Value of HR in Modern Enterprise</h2>
+                </div>
+                <div class="slide-content">
+                    <p style="margin-bottom: 20px;">In today's highly competitive, knowledge-driven global economy, HR has evolved far beyond basic record-keeping. It plays a critical role in driving corporate performance:</p>
+                    <ul class="styled-list">
+                        <li><strong>Driving Corporate Innovation:</strong> Creating flexible, psychologically safe operational frameworks that support constructive creative experimentation and risk-taking.</li>
+                        <li><strong>Serving as a Change Agent:</strong> Guiding organizational architecture smoothly through major restructurings, technical adoptions, and mergers.</li>
+                        <li><strong>Fostering Culture & Identity:</strong> Intentionally defining and maintaining corporate core values, ethics, and workplace standards.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Slide 14: Interactive Case Exercise -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Classroom Activity & Case Prompt</h2>
+                </div>
+                <div class="slide-content">
+                    <div style="background-color: #fff7ed; border: 1px dashed #f97316; padding: 24px; border-radius: 8px;">
+                        <h3 style="color: #c2410c; font-size: 14pt; margin-bottom: 12px;">BBA Practical Exercise: The Remote Work Dilemma</h3>
+                        <p style="font-size: 11pt; line-height: 1.6; margin-bottom: 16px;">
+                            Imagine a traditional manufacturing firm transitioning toward a modern, digitized operations model. A high-performing software engineer requests a shift to a permanent remote work arrangement.
+                        </p>
+                        <p style="font-weight: 600; font-size: 11pt; color: var(--primary);">
+                            Group Discussion Prompt:
+                        </p>
+                        <ol style="margin-left: 20px; margin-top: 6px; font-size: 11pt; line-height: 1.5;">
+                            <li>How would an old-school **Personnel Management** clerk handle this request? (Focusing on rigid corporate policy books and precedent).</li>
+                            <li>How would a modern **Strategic HR Partner** approach it? (Focusing on talent retention, productivity, and flexible workforce design).</li>
+                        </ol>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Slide 15: Day 1 Wrap-up -->
+            <div class="slide-frame">
+                <div class="slide-header">
+                    <h2>Day 1 Summary & Wrap-up</h2>
+                </div>
+                <div class="slide-content">
+                    <div style="display: table; width: 100%; table-layout: fixed;">
+                        <div style="display: table-cell; width: 60%; vertical-align: top; padding-right: 20px;">
+                            <h3 style="font-size: 12pt; margin-bottom: 10px; color: var(--primary);">Key Takeaways:</h3>
+                            <ul class="styled-list" style="font-size: 10.5pt;">
+                                <li>HRM treats people as highly valuable investments, not business expenses.</li>
+                                <li>Its nature is pervasive, continuous, and future-oriented.</li>
+                                <li>Its operational scope covers everything from initial hiring to final retirement.</li>
+                                <li>HR must successfully balance organizational efficiency with employee development and social responsibility.</li>
+                            </ul>
+                        </div>
+                        <div style="display: table-cell; width: 40%; vertical-align: top; background-color: #f1f5f9; padding: 16px; border-radius: 8px; border: 1px solid var(--border);">
+                            <h4 style="font-size: 11pt; color: var(--accent); margin-bottom: 8px;">Next Lecture Preview:</h4>
+                            <p style="font-size: 10pt; line-height: 1.5;">Tomorrow, we will explore <strong>The HR Environment</strong>, learning how external factors like changing market economics, shifting legal frameworks, and digital automation shape human resource planning and corporate talent strategies.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- Active Presentation Control Bar -->
+    <footer class="controls">
+        <div class="btn-group">
+            <button id="prevBtn" onclick="navigateSlide(-1)">← Previous</button>
+            <button id="nextBtn" class="btn-primary" onclick="navigateSlide(1)">Next Slide →</button>
+        </div>
+        <div class="slide-counter" id="slideCounter">Slide 1 of 15</div>
+        <div class="keyboard-hint">Tip: Use Left / Right Arrow keys to navigate</div>
+    </footer>
+
+    <script>
+        // Interactive Slideshow Logic
+        const slides = document.querySelectorAll('.slide-frame');
+        const slideItemsList = document.getElementById('slideList');
+        const slideCounterText = document.getElementById('slideCounter');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        let currentSlideIdx = 0;
+
+        // Dynamic generation of Sidebar menu matching the slide components
+        const slideTitles = [
+            "Title Slide",
+            "Learning Objectives",
+            "Defining HRM Concepts",
+            "The Core HR Philosophy",
+            "Nature of HRM (Part I)",
+            "Nature of HRM (Part II)",
+            "The Tripartite Scope Model",
+            "Functional Spectrum",
+            "Objectives: Org & Func",
+            "Objectives: Pers & Soc",
+            "The Paradigm Shift",
+            "Comparison Matrix",
+            "Strategic Enterprise Value",
+            "Interactive Class Activity",
+            "Summary & Review"
+        ];
+
+        function initSlideshow() {
+            slideTitles.forEach((title, idx) => {
+                const li = document.createElement('li');
+                li.className = `slide-item ${idx === 0 ? 'active' : ''}`;
+                li.innerHTML = `<span class="num">${idx + 1}</span> <span>${title}</span>`;
+                li.onclick = () => jumpToSlide(idx);
+                slideItemsList.appendChild(li);
+            });
+            updateControls();
+        }
+
+        function navigateSlide(direction) {
+            slides[currentSlideIdx].classList.remove('active');
+            currentSlideIdx += direction;
+            if (currentSlideIdx < 0) currentSlideIdx = 0;
+            if (currentSlideIdx >= slides.length) currentSlideIdx = slides.length - 1;
+            slides[currentSlideIdx].classList.add('active');
+            updateControls();
+        }
+
+        function jumpToSlide(index) {
+            slides[currentSlideIdx].classList.remove('active');
+            currentSlideIdx = index;
+            slides[currentSlideIdx].classList.add('active');
+            updateControls();
+        }
+
+        function updateControls() {
+            // Sidebar item updating
+            const listItems = document.querySelectorAll('.slide-item');
+            listItems.forEach((item, idx) => {
+                if (idx === currentSlideIdx) item.classList.add('active');
+                else item.classList.remove('active');
+            });
+
+            // Button status updating
+            prevBtn.disabled = currentSlideIdx === 0;
+            nextBtn.disabled = currentSlideIdx === slides.length - 1;
+
+            // Indicator text
+            slideCounterText.innerText = `Slide ${currentSlideIdx + 1} of ${slides.length}`;
+            
+            // Scroll sidebar automatically to selected element
+            listItems[currentSlideIdx].scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+        }
+
+        // Add standard arrow keyboard listeners
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "ArrowRight") {
+                if (currentSlideIdx < slides.length - 1) navigateSlide(1);
+            } else if (event.key === "ArrowLeft") {
+                if (currentSlideIdx > 0) navigateSlide(-1);
+            }
+        });
+
+        window.onload = initSlideshow;
+    </script>
+</body>
+</html>
